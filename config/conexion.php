@@ -1,10 +1,10 @@
 <?php
 $servidor   = 'localhost';
 $usuario    = 'root';
-$contrasena = 'mario';
+$pssw       = 'mario';
 $bd         = 'facturasmart';
 
-$conexion = new mysqli($servidor, $usuario, $contrasena, $bd);
+$conexion = new mysqli($servidor, $usuario, $pssw, $bd);
 $conexion->set_charset('utf8mb4');
 
 if ($conexion->connect_error) {

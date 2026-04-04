@@ -16,7 +16,6 @@
             font-size: 14px;
         }
 
-        /* Título */
         .page-title {
             color: #5b9bd5;
             font-size: 1.4rem;
@@ -24,7 +23,6 @@
             margin: 0;
         }
 
-        /* Botón + */
         .btn-add {
             width: 38px;
             height: 38px;
@@ -44,7 +42,6 @@
             background: #155a9a;
         }
 
-        /* Panel form */
         #panel-form {
             display: none;
             border-left: 4px solid #5b9bd5;
@@ -68,7 +65,6 @@
             }
         }
 
-        /* Labels */
         .f-label {
             color: #5b9bd5;
             font-size: .78rem;
@@ -77,7 +73,6 @@
             display: block;
         }
 
-        /* Inputs / selects */
         .f-ctrl {
             width: 100%;
             padding: 7px 10px;
@@ -105,14 +100,12 @@
             color: #333;
         }
 
-        /* Tipo de cliente select — más alto */
         #tipo_cliente.f-ctrl {
             padding: 10px 14px;
             font-size: .9rem;
             border-color: #b8d0ea;
         }
 
-        /* Botones submit */
         .btn-agregar {
             background: #17a589;
             border: none;
@@ -143,7 +136,6 @@
             background: #c98a1a;
         }
 
-        /* Tabla */
         table.dataTable thead th {
             font-weight: 600;
             color: #444;
@@ -197,7 +189,6 @@
             color: #922b21;
         }
 
-        /* DataTables texto */
         .dataTables_wrapper .dataTables_length label,
         .dataTables_wrapper .dataTables_filter label,
         .dataTables_wrapper .dataTables_info {
@@ -214,7 +205,6 @@
             outline: none;
         }
 
-        /* Toast */
         #toast {
             position: fixed;
             top: 20px;
@@ -235,12 +225,12 @@
         @keyframes toastIn {
             from {
                 opacity: 0;
-                transform: translateX(30px)
+                transform: translateX(30px);
             }
 
             to {
                 opacity: 1;
-                transform: translateX(0)
+                transform: translateX(0);
             }
         }
 
@@ -274,7 +264,6 @@
 </head>
 
 <body>
-
     <?php $msg = $_GET['msg'] ?? null; ?>
 
     <?php if ($msg): ?>
@@ -282,9 +271,9 @@
             <i class="bi bi-check-circle-fill toast-icon"></i>
             <div>
                 <div class="toast-title"><?= match ($msg) {
-                                                'creado'      => 'Cliente registrado',
-                                                'actualizado' => 'Cliente actualizado',
-                                                'eliminado'   => 'Cliente eliminado',
+                                                'creado exitoso'      => 'Cliente registrado',
+                                                'actualizado exitoso' => 'Cliente actualizado',
+                                                'eliminado exitoso'   => 'Cliente eliminado',
                                                 default       => 'Operación exitosa'
                                             } ?></div>
                 <div class="toast-sub">La operación se realizó correctamente.</div>
@@ -311,7 +300,7 @@
         </button>
     </div>
 
-    <!-- ══ FORMULARIO ══════════════════════════════════════════════════ -->
+    <!-- FORMULARIO -->
     <div id="panel-form">
         <form method="POST" id="form-cliente" action="/guardar">
 
@@ -327,192 +316,148 @@
                 </select>
             </div>
 
-            <!-- FILA A: Documento / N°Documento / NRC o Razón Social -->
-            <div class="row g-3 mb-3 d-none" id="fila-a">
-                <div class="col-md-4">
-                    <label class="f-label">Documento</label>
-                    <select name="cod_tipo_documento" id="cod_tipo_documento" class="f-ctrl">
-                        <option value="">---</option>
-                        <?php foreach ($catalogos['tipos_documento'] as $td): ?>
-                            <option value="<?= $td['id_tipo_documento'] ?>"><?= htmlspecialchars($td['tipo_documento']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="col-md-4">
-                    <label class="f-label">N° Documento</label>
-                    <input type="text" name="dui_nit" id="dui_nit" class="f-ctrl f-ctrl-gray">
-                </div>
-                <!-- NRC: solo empresa -->
-                <div class="col-md-4 d-none" id="col-nrc">
-                    <label class="f-label">NRC / IVA</label>
-                    <input type="text" name="nrc" id="nrc" class="f-ctrl">
-                </div>
-                <!-- Razón social: consumidor, extranjero, proveedor -->
-                <div class="col-md-4 d-none" id="col-razon-a">
-                    <label class="f-label">Razón social / Nombre del cliente</label>
-                    <input type="text" name="nombre" id="nombre" class="f-ctrl">
-                </div>
-            </div>
+            <!-- Todo lo demás se muestra al elegir tipo -->
+            <div id="bloque-main" class="d-none">
 
-            <!-- FILA B: Razón social / Nombre comercial / Teléfono — solo empresa -->
-            <div class="row g-3 mb-3 d-none" id="fila-b">
-                <div class="col-md-4">
-                    <label class="f-label">Razón social / Nombre del cliente</label>
-                    <input type="text" name="nombre" id="nombre_b" class="f-ctrl">
+                <!-- Fila: Documento / N° Documento / NRC -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="f-label">Documento</label>
+                        <select name="cod_tipo_documento" id="cod_tipo_documento" class="f-ctrl">
+                            <option value="">---</option>
+                            <?php foreach ($catalogos['tipos_documento'] as $td): ?>
+                                <option value="<?= $td['id_tipo_documento'] ?>"><?= htmlspecialchars($td['tipo_documento']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="f-label">N° Documento</label>
+                        <input type="text" name="dui_nit" id="dui_nit" class="f-ctrl f-ctrl-gray">
+                    </div>
+                    <div class="col-md-4 d-none" id="col-nrc">
+                        <label class="f-label">NRC / IVA</label>
+                        <input type="text" name="nrc" id="nrc" class="f-ctrl">
+                    </div>
                 </div>
-                <div class="col-md-4">
-                    <label class="f-label">Nombre comercial</label>
-                    <input type="text" name="nombre_comercial" id="nombre_comercial" class="f-ctrl">
-                </div>
-                <div class="col-md-4">
-                    <label class="f-label">Teléfono</label>
-                    <input type="text" name="telefono" id="telefono" class="f-ctrl" placeholder="0000-0000">
-                </div>
-            </div>
 
-            <!-- FILA C: Nombre comercial / [Teléfono] / Correo — consumidor(sin tel), extranjero(con tel) -->
-            <div class="row g-3 mb-3 d-none" id="fila-c">
-                <div class="col-md-4">
-                    <label class="f-label">Nombre comercial</label>
-                    <input type="text" name="nombre_comercial" id="nombre_comercial_c" class="f-ctrl">
+                <!-- Fila: Razón social / Nombre comercial / Teléfono -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="f-label">Razón social / Nombre del cliente</label>
+                        <input type="text" name="nombre" id="nombre" class="f-ctrl">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="f-label">Nombre comercial</label>
+                        <input type="text" name="nombre_comercial" id="nombre_comercial" class="f-ctrl">
+                    </div>
+                    <div class="col-md-4 d-none" id="col-telefono">
+                        <label class="f-label">Teléfono</label>
+                        <input type="text" name="telefono" id="telefono" class="f-ctrl" placeholder="0000-0000">
+                    </div>
                 </div>
-                <div class="col-md-4 d-none" id="col-tel-c">
-                    <label class="f-label">Teléfono</label>
-                    <input type="text" name="telefono" id="telefono_c" class="f-ctrl" placeholder="0000-0000">
-                </div>
-                <div class="col-md-4">
-                    <label class="f-label">Correo</label>
-                    <input type="email" name="correo" id="correo" class="f-ctrl">
-                </div>
-            </div>
 
-            <!-- FILA D: Correo / Giro / Tipo contribuyente — solo empresa -->
-            <div class="row g-3 mb-3 d-none" id="fila-d">
-                <div class="col-md-4">
-                    <label class="f-label">Correo</label>
-                    <input type="email" name="correo" id="correo_d" class="f-ctrl">
+                <!-- Fila: Correo -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="f-label">Correo</label>
+                        <input type="email" name="correo" id="correo" class="f-ctrl">
+                    </div>
                 </div>
-                <div class="col-md-4">
-                    <label class="f-label">Giro</label>
-                    <select name="cod_actividad_economica" id="cod_actividad_economica" class="f-ctrl">
-                        <option value="">---</option>
-                        <?php foreach ($catalogos['actividades'] as $ae): ?>
-                            <option value="<?= $ae['id_actividad_economica'] ?>"><?= htmlspecialchars($ae['actividad_economica']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="col-md-4">
-                    <label class="f-label">Tipo contribuyente</label>
-                    <select name="fk_id_tipo_contribuyente" id="fk_id_tipo_contribuyente" class="f-ctrl">
-                        <option value="">---</option>
-                        <?php foreach ($catalogos['tipos_contribuyente'] as $tc): ?>
-                            <option value="<?= $tc['id_tipo_contribuyente'] ?>"><?= htmlspecialchars($tc['tipo_contribuyente']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-            </div>
 
-            <!-- FILA E: Tipo persona / Departamento / Municipio — solo empresa -->
-            <div class="row g-3 mb-3 d-none" id="fila-e">
-                <div class="col-md-4">
-                    <label class="f-label">Tipo de persona</label>
-                    <select name="tipo_persona" id="tipo_persona" class="f-ctrl">
-                        <option value="">---</option>
-                        <option value="1">Natural</option>
-                        <option value="2">Jurídico</option>
-                    </select>
+                <!-- Bloque empresa: Giro / Tipo contribuyente / Tipo persona (solo tipo 2) -->
+                <div class="row g-3 mb-3 d-none" id="bloque-empresa">
+                    <div class="col-md-4">
+                        <label class="f-label">Giro</label>
+                        <select name="cod_actividad_economica" id="cod_actividad_economica" class="f-ctrl">
+                            <option value="">---</option>
+                            <?php foreach ($catalogos['actividades'] as $ae): ?>
+                                <option value="<?= $ae['id_actividad_economica'] ?>"><?= htmlspecialchars($ae['actividad_economica']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="f-label">Tipo contribuyente</label>
+                        <select name="fk_id_tipo_contribuyente" id="fk_id_tipo_contribuyente" class="f-ctrl">
+                            <option value="">---</option>
+                            <?php foreach ($catalogos['tipos_contribuyente'] as $tc): ?>
+                                <option value="<?= $tc['id_tipo_contribuyente'] ?>"><?= htmlspecialchars($tc['tipo_contribuyente']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="f-label">Tipo de persona</label>
+                        <select name="tipo_persona" id="tipo_persona" class="f-ctrl">
+                            <option value="">---</option>
+                            <option value="1">Natural</option>
+                            <option value="2">Jurídico</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="col-md-4">
-                    <label class="f-label">Departamento</label>
-                    <select name="cod_departamento" id="cod_departamento" class="f-ctrl">
-                        <option value="">---</option>
-                        <?php foreach ($catalogos['departamentos'] as $dep): ?>
-                            <option value="<?= $dep['id_departamento'] ?>"><?= htmlspecialchars($dep['departamento']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-                <div class="col-md-4">
-                    <label class="f-label">Municipio</label>
-                    <select name="cod_municipio" id="cod_municipio" class="f-ctrl">
-                        <option value="">--</option>
-                    </select>
-                </div>
-            </div>
 
-            <!-- FILA F: Teléfono / Correo / Departamento — solo proveedor -->
-            <div class="row g-3 mb-3 d-none" id="fila-f">
-                <div class="col-md-4">
-                    <label class="f-label">Teléfono</label>
-                    <input type="text" name="telefono" id="telefono_f" class="f-ctrl" placeholder="0000-0000">
+                <!-- Bloque ubicación: Departamento / Municipio (tipos 2 y 4) -->
+                <div class="row g-3 mb-3 d-none" id="bloque-ubicacion">
+                    <div class="col-md-4">
+                        <label class="f-label">Departamento</label>
+                        <select name="cod_departamento" id="cod_departamento" class="f-ctrl">
+                            <option value="">---</option>
+                            <?php foreach ($catalogos['departamentos'] as $dep): ?>
+                                <option value="<?= $dep['id_departamento'] ?>"><?= htmlspecialchars($dep['departamento']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="f-label">Municipio</label>
+                        <select name="cod_municipio" id="cod_municipio" class="f-ctrl">
+                            <option value="">--</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="col-md-4">
-                    <label class="f-label">Correo</label>
-                    <input type="email" name="correo" id="correo_f" class="f-ctrl">
-                </div>
-                <div class="col-md-4">
-                    <label class="f-label">Departamento</label>
-                    <select name="cod_departamento" id="cod_departamento_f" class="f-ctrl">
-                        <option value="">---</option>
-                        <?php foreach ($catalogos['departamentos'] as $dep): ?>
-                            <option value="<?= $dep['id_departamento'] ?>"><?= htmlspecialchars($dep['departamento']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
-                </div>
-            </div>
 
-            <!-- FILA G: Municipio — solo proveedor -->
-            <div class="row g-3 mb-3 d-none" id="fila-g">
-                <div class="col-md-4">
-                    <label class="f-label">Municipio</label>
-                    <select name="cod_municipio" id="cod_municipio_g" class="f-ctrl">
-                        <option value="">--</option>
-                    </select>
+                <!-- Bloque país (solo tipo 3) -->
+                <div class="row g-3 mb-3 d-none" id="bloque-pais">
+                    <div class="col-md-4">
+                        <label class="f-label">País</label>
+                        <select name="fk_id_pais" id="fk_id_pais" class="f-ctrl">
+                            <option value="">--- Seleccionar ---</option>
+                            <?php foreach ($catalogos['paises'] as $p): ?>
+                                <option value="<?= $p['id_pais'] ?>"><?= htmlspecialchars($p['nombre_pais']) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
                 </div>
-            </div>
 
-            <!-- FILA H: País — solo extranjero -->
-            <div class="row g-3 mb-3 d-none" id="fila-h">
-                <div class="col-md-4">
-                    <label class="f-label">Pais</label>
-                    <select name="fk_id_pais" id="fk_id_pais" class="f-ctrl">
-                        <option value="">--- Seleccionar ---</option>
-                        <?php foreach ($catalogos['paises'] as $p): ?>
-                            <option value="<?= $p['id_pais'] ?>"><?= htmlspecialchars($p['nombre_pais']) ?></option>
-                        <?php endforeach; ?>
-                    </select>
+                <!-- Dirección / Ciudad -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="f-label">Dirección</label>
+                        <input type="text" name="direccion" id="direccion" class="f-ctrl">
+                    </div>
+                    <div class="col-md-6 d-none" id="col-ciudad">
+                        <label class="f-label">Ciudad</label>
+                        <input type="text" name="ciudad" id="ciudad" class="f-ctrl">
+                    </div>
                 </div>
-            </div>
 
-            <!-- Descripción adicional -->
-            <div class="mb-3 d-none" id="fila-desc">
-                <label class="f-label">Descripción adicional</label>
-                <input type="text" name="descripcion_adicional" id="descripcion_adicional" class="f-ctrl">
-            </div>
-
-            <!-- Dirección / Ciudad -->
-            <div class="row g-3 mb-3 d-none" id="fila-dir">
-                <div class="col-md-6">
-                    <label class="f-label">Dirección</label>
-                    <input type="text" name="direccion" id="direccion" class="f-ctrl">
+                <!-- Descripción adicional -->
+                <div class="mb-3">
+                    <label class="f-label">Descripción adicional</label>
+                    <input type="text" name="descripcion_adicional" id="descripcion_adicional" class="f-ctrl">
                 </div>
-                <div class="col-md-6 d-none" id="col-ciudad">
-                    <label class="f-label">Ciudad</label>
-                    <input type="text" name="ciudad" id="ciudad" class="f-ctrl">
-                </div>
-            </div>
 
-            <!-- Botón -->
-            <div class="d-flex justify-content-end mb-3 d-none" id="fila-submit">
-                <button type="submit" id="btn-submit" class="btn-agregar">
-                    <i class="bi bi-plus-lg me-1" id="submit-icon"></i>
-                    <span id="submit-label">+ Agregar</span>
-                </button>
-            </div>
+                <!-- Botón submit -->
+                <div class="d-flex justify-content-end mb-3">
+                    <button type="submit" id="btn-submit" class="btn-agregar">
+                        <i class="bi bi-plus-lg me-1" id="submit-icon"></i>
+                        <span id="submit-label">+ Agregar</span>
+                    </button>
+                </div>
+
+            </div><!-- /bloque-main -->
 
         </form>
     </div><!-- /panel-form -->
 
-    <!-- ══ TABLA ══════════════════════════════════════════════════════ -->
+    <!-- TABLA -->
     <table id="tabla-clientes" class="table w-100">
         <thead>
             <tr>
@@ -526,20 +471,20 @@
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($clientes as $c): ?>
+            <?php foreach ($clientes as $cliente): ?>
                 <tr>
-                    <td class="td-blue"><?= htmlspecialchars($c['nombre']          ?? '—') ?></td>
-                    <td class="td-blue"><?= htmlspecialchars($c['nombre_comercial'] ?? '—') ?></td>
-                    <td class="td-blue"><?= htmlspecialchars($c['direccion']        ?? '—') ?></td>
-                    <td class="td-orange"><?= htmlspecialchars($c['dui_nit'] ?: 'N/A') ?></td>
-                    <td><?= htmlspecialchars($c['nrc'] ?: 'N/A') ?></td>
-                    <td><?= htmlspecialchars($c['correo'] ?? '—') ?></td>
+                    <td class="td-blue"><?= htmlspecialchars($cliente['nombre']           ?? '—') ?></td>
+                    <td class="td-blue"><?= htmlspecialchars($cliente['nombre_comercial'] ?? '—') ?></td>
+                    <td class="td-blue"><?= htmlspecialchars($cliente['direccion']        ?? '—') ?></td>
+                    <td class="td-orange"><?= htmlspecialchars($cliente['dui_nit'] ?: 'N/A') ?></td>
+                    <td><?= htmlspecialchars($cliente['nrc'] ?: 'N/A') ?></td>
+                    <td><?= htmlspecialchars($cliente['correo'] ?? '—') ?></td>
                     <td class="text-end" style="white-space:nowrap;">
                         <button class="btn-edit"
-                            onclick="cargarEdicion(<?= htmlspecialchars(json_encode($c), ENT_QUOTES) ?>)"
+                            onclick="cargarEdicion(<?= htmlspecialchars(json_encode($cliente), ENT_QUOTES) ?>)"
                             title="Editar"><i class="bi bi-pencil-fill"></i>
                         </button>
-                        <form method="POST" action="/eliminar/<?= $c['id_catalogo_cliente'] ?>" class="d-inline">
+                        <form method="POST" action="/eliminar/<?= $cliente['id_catalogo_cliente'] ?>" class="d-inline">
                             <button type="submit" class="btn-del btn-eliminar" title="Eliminar">
                                 <i class="bi bi-trash-fill"></i>
                             </button>
@@ -550,15 +495,77 @@
         </tbody>
     </table>
 
-    <!-- ══ SCRIPTS ════════════════════════════════════════════════════ -->
+    <!-- SCRIPTS -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // DataTables
+        // Municipios precargados desde PHP (sin llamada al servidor)
+        const municipiosPorDep = <?= json_encode($municipiosPorDep) ?>;
 
-        // ── Toggle formulario ─────────────────────────────────────────────
+        function show(id) {
+            const e = document.getElementById(id);
+            if (e) e.classList.remove('d-none');
+        }
+
+        function hide(id) {
+            const e = document.getElementById(id);
+            if (e) e.classList.add('d-none');
+        }
+
+        // Muestra u oculta campos según el tipo de cliente elegido
+        function ajustarCampos() {
+            const tipo = parseInt(document.getElementById('tipo_cliente').value) || 0;
+
+            hide('bloque-main');
+            hide('col-nrc');
+            hide('col-telefono');
+            hide('bloque-empresa');
+            hide('bloque-ubicacion');
+            hide('bloque-pais');
+            hide('col-ciudad');
+
+            if (!tipo) return;
+
+            show('bloque-main');
+
+            if (tipo !== 1) show('col-telefono'); // Consumidor final no tiene teléfono
+            if (tipo === 2) { // Empresa
+                show('col-nrc');
+                show('bloque-empresa');
+                show('bloque-ubicacion');
+                show('col-ciudad');
+            }
+            if (tipo === 3) show('bloque-pais'); // Extranjero
+            if (tipo === 4) { // Proveedor
+                show('bloque-ubicacion');
+                show('col-ciudad');
+            }
+            if (tipo === 1) show('col-ciudad'); // Consumidor final
+
+            actualizarNumDoc();
+        }
+
+        function actualizarNumDoc() {
+            const tipoDoc = document.getElementById('cod_tipo_documento').value;
+            const numDoc = document.getElementById('dui_nit');
+            tipoDoc ? numDoc.classList.remove('f-ctrl-gray') : numDoc.classList.add('f-ctrl-gray');
+        }
+
+        function cargarMunicipios(idDep, seleccionar = null) {
+            const mun = document.getElementById('cod_municipio');
+            const data = municipiosPorDep[idDep] || [];
+            mun.innerHTML = '<option value="">--</option>';
+            data.forEach(m => {
+                const o = document.createElement('option');
+                o.value = m.id_municipio;
+                o.textContent = m.municipio;
+                if (seleccionar && String(m.id_municipio) === String(seleccionar)) o.selected = true;
+                mun.appendChild(o);
+            });
+        }
+
         function toggleForm(abrir = null) {
             const panel = document.getElementById('panel-form');
             const icono = document.getElementById('icono-toggle');
@@ -578,120 +585,16 @@
             }
         }
 
-        // ── Reset ─────────────────────────────────────────────────────────
         function resetForm() {
             document.getElementById('form-cliente').reset();
             document.getElementById('form-cliente').action = '/guardar';
             document.getElementById('submit-label').textContent = '+ Agregar';
             document.getElementById('btn-submit').className = 'btn-agregar';
             document.getElementById('submit-icon').className = 'bi bi-plus-lg me-1';
-            // limpiar municipios
-            ['cod_municipio', 'cod_municipio_g'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = '<option value="">--</option>';
-            });
+            document.getElementById('cod_municipio').innerHTML = '<option value="">--</option>';
             ajustarCampos();
         }
 
-        // ── Mostrar/ocultar filas según tipo ──────────────────────────────
-        function show(id) {
-            const e = document.getElementById(id);
-            if (e) e.classList.remove('d-none');
-        }
-
-        function hide(id) {
-            const e = document.getElementById(id);
-            if (e) e.classList.add('d-none');
-        }
-
-        function ajustarCampos() {
-            const tipo = parseInt(document.getElementById('tipo_cliente').value) || 0;
-
-            // Ocultar todo primero
-            ['fila-a', 'fila-b', 'fila-c', 'fila-d', 'fila-e',
-                'fila-f', 'fila-g', 'fila-h', 'fila-desc', 'fila-dir',
-                'fila-submit', 'col-nrc', 'col-razon-a', 'col-ciudad', 'col-tel-c'
-            ].forEach(hide);
-
-            if (!tipo) return;
-
-            // Filas comunes a todos
-            show('fila-a');
-            show('fila-desc');
-            show('fila-dir');
-            show('fila-submit');
-            show('col-ciudad');
-
-            if (tipo === 1) {
-                // Consumidor final
-                // fila-a: doc / N°doc / razón social
-                show('col-razon-a');
-                // fila-c: nombre comercial / correo (sin teléfono)
-                show('fila-c');
-                hide('col-tel-c');
-            }
-
-            if (tipo === 2) {
-                // Empresa
-                // fila-a: doc / N°doc / NRC
-                show('col-nrc');
-                // fila-b: razón social / nombre comercial / teléfono
-                show('fila-b');
-                // fila-d: correo / giro / tipo contribuyente
-                show('fila-d');
-                // fila-e: tipo persona / departamento / municipio
-                show('fila-e');
-            }
-
-            if (tipo === 3) {
-                // Extranjero
-                // fila-a: doc / N°doc / razón social
-                show('col-razon-a');
-                // fila-c: nombre comercial / teléfono / correo
-                show('fila-c');
-                show('col-tel-c');
-                // fila-h: país
-                show('fila-h');
-            }
-
-            if (tipo === 4) {
-                // Proveedor
-                // fila-a: doc / N°doc / razón social
-                show('col-razon-a');
-                // fila-f: teléfono / correo / departamento
-                show('fila-f');
-                // fila-g: municipio
-                show('fila-g');
-            }
-
-            // N° Documento: gris hasta elegir tipo doc
-            actualizarNumDoc();
-        }
-
-        function actualizarNumDoc() {
-            const tipoDoc = document.getElementById('cod_tipo_documento').value;
-            const numDoc = document.getElementById('dui_nit');
-            tipoDoc ? numDoc.classList.remove('f-ctrl-gray') : numDoc.classList.add('f-ctrl-gray');
-        }
-
-        // ── Municipios (cargados desde PHP, sin llamada al servidor) ─────
-        const municipiosPorDep = <?= json_encode($municipiosPorDep) ?>;
-
-        function cargarMunicipios(idDep, selectId, seleccionar = null) {
-            const mun = document.getElementById(selectId);
-            if (!mun) return;
-            const data = municipiosPorDep[idDep] || [];
-            mun.innerHTML = '<option value="">--</option>';
-            data.forEach(m => {
-                const o = document.createElement('option');
-                o.value = m.id_municipio;
-                o.textContent = m.municipio;
-                if (seleccionar && String(m.id_municipio) === String(seleccionar)) o.selected = true;
-                mun.appendChild(o);
-            });
-        }
-
-        // ── Cargar edición ────────────────────────────────────────────────
         function cargarEdicion(c) {
             toggleForm(true);
             window.scrollTo({
@@ -710,47 +613,23 @@
 
             sv('cod_tipo_documento', c.cod_tipo_documento);
             sv('dui_nit', c.dui_nit);
-            sv('descripcion_adicional', c.descripcion_adicional);
+            sv('nrc', c.nrc);
+            sv('nombre', c.nombre);
+            sv('nombre_comercial', c.nombre_comercial);
+            sv('telefono', c.telefono);
+            sv('correo', c.correo);
+            sv('cod_actividad_economica', c.cod_actividad_economica);
+            sv('fk_id_tipo_contribuyente', c.fk_id_tipo_contribuyente);
+            sv('tipo_persona', c.tipo_persona);
+            sv('fk_id_pais', c.fk_id_pais);
             sv('direccion', c.direccion);
             sv('ciudad', c.ciudad);
+            sv('descripcion_adicional', c.descripcion_adicional);
             actualizarNumDoc();
 
-            const tipo = parseInt(c.tipo_cliente);
-
-            if (tipo === 1) {
-                sv('nombre', c.nombre);
-                sv('nombre_comercial_c', c.nombre_comercial);
-                sv('correo', c.correo);
-            }
-            if (tipo === 2) {
-                sv('nrc', c.nrc);
-                sv('nombre_b', c.nombre);
-                sv('nombre_comercial', c.nombre_comercial);
-                sv('telefono', c.telefono);
-                sv('correo_d', c.correo);
-                sv('cod_actividad_economica', c.cod_actividad_economica);
-                sv('fk_id_tipo_contribuyente', c.fk_id_tipo_contribuyente);
-                sv('tipo_persona', c.tipo_persona);
-                if (c.cod_departamento) {
-                    sv('cod_departamento', c.cod_departamento);
-                    cargarMunicipios(c.cod_departamento, 'cod_municipio', c.cod_municipio);
-                }
-            }
-            if (tipo === 3) {
-                sv('nombre', c.nombre);
-                sv('nombre_comercial_c', c.nombre_comercial);
-                sv('telefono_c', c.telefono);
-                sv('correo', c.correo);
-                sv('fk_id_pais', c.fk_id_pais);
-            }
-            if (tipo === 4) {
-                sv('nombre', c.nombre);
-                sv('telefono_f', c.telefono);
-                sv('correo_f', c.correo);
-                if (c.cod_departamento) {
-                    sv('cod_departamento_f', c.cod_departamento);
-                    cargarMunicipios(c.cod_departamento, 'cod_municipio_g', c.cod_municipio);
-                }
+            if (c.cod_departamento) {
+                sv('cod_departamento', c.cod_departamento);
+                cargarMunicipios(c.cod_departamento, c.cod_municipio);
             }
         }
 
@@ -759,21 +638,14 @@
             if (el && val !== null && val !== undefined) el.value = val;
         }
 
-        // ── Eventos ───────────────────────────────────────────────────────
+        // Eventos
         document.getElementById('tipo_cliente').addEventListener('change', ajustarCampos);
         document.getElementById('cod_tipo_documento').addEventListener('change', actualizarNumDoc);
-
         document.getElementById('cod_departamento').addEventListener('change', function() {
-            this.value ? cargarMunicipios(this.value, 'cod_municipio') :
+            this.value ?
+                cargarMunicipios(this.value) :
                 (document.getElementById('cod_municipio').innerHTML = '<option value="">--</option>');
         });
-        // ... todo tu JS existente ...
-
-        document.getElementById('cod_departamento_f').addEventListener('change', function() {
-            this.value ? cargarMunicipios(this.value, 'cod_municipio_g') :
-                (document.getElementById('cod_municipio_g').innerHTML = '<option value="">--</option>');
-        });
-
         document.querySelectorAll('.btn-eliminar').forEach(b => {
             b.addEventListener('click', e => {
                 if (!confirm('¿Eliminar este cliente?')) e.preventDefault();
@@ -781,43 +653,8 @@
         });
 
         ajustarCampos();
-
-        // ── AQUÍ AGREGAS EL NUEVO BLOQUE ──────────────────────────────────
-        document.getElementById('form-cliente').addEventListener('submit', function(e) {
-            const tipo = parseInt(document.getElementById('tipo_cliente').value) || 0;
-
-            // PHP recibe el ÚLTIMO campo con el mismo name en el DOM.
-            // Últimos campos: nombre_b, nombre_comercial_c, telefono_f, correo_f, cod_departamento_f, cod_municipio_g
-            // Antes de enviar copiamos el valor visible al último campo correspondiente.
-
-            if (tipo === 1) {
-                document.getElementById('nombre_b').value = document.getElementById('nombre').value;
-                document.getElementById('correo_f').value = document.getElementById('correo').value;
-            }
-
-            if (tipo === 2) {
-                // nombre_b ya es el campo visible y el último, no necesita copia
-                document.getElementById('nombre_comercial_c').value = document.getElementById('nombre_comercial').value;
-                document.getElementById('telefono_f').value = document.getElementById('telefono').value;
-                document.getElementById('correo_f').value = document.getElementById('correo_d').value;
-                document.getElementById('cod_departamento_f').value = document.getElementById('cod_departamento').value;
-                document.getElementById('cod_municipio_g').value = document.getElementById('cod_municipio').value;
-            }
-
-            if (tipo === 3) {
-                document.getElementById('nombre_b').value = document.getElementById('nombre').value;
-                document.getElementById('telefono_f').value = document.getElementById('telefono_c').value;
-                document.getElementById('correo_f').value = document.getElementById('correo').value;
-            }
-
-            if (tipo === 4) {
-                document.getElementById('nombre_b').value = document.getElementById('nombre').value;
-                // telefono_f, correo_f, cod_departamento_f, cod_municipio_g ya son los últimos ✓
-            }
-        });
-        // ─────────────────────────────────────────────────────────────────
     </script>
-    </script>
+
 </body>
 
 </html>

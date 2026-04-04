@@ -171,13 +171,6 @@ function getDepartamentos()
     return $res->fetch_all(MYSQLI_ASSOC);
 }
 
-function getMunicipiosPorDepartamento($idDep)
-{
-    global $conexion;
-    $idDep = (int)$idDep;
-    $res   = $conexion->query("SELECT * FROM venta_mh_municipio WHERE fk_id_departamento = $idDep ORDER BY municipio");
-    return $res->fetch_all(MYSQLI_ASSOC);
-}
 
 function getTiposContribuyente()
 {
