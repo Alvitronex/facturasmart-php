@@ -1,23 +1,30 @@
 <?php
 require_once 'models/ClienteModel.php';
 
-class ClienteController {
+class ClienteController
+{
 
     // GET / — Listado
-    public function index() {
-        $clientes = listarClientes();
+    // GET / — Listado + formulario embebido
+    public function index()
+    {
+        $clientes  = listarClientes();
+        $catalogos = $this->_catalogos();
         require 'views/clientes/index.php';
     }
 
+
     // GET /crear — Formulario nuevo
-    public function crear() {
+    public function crear()
+    {
         $catalogos = $this->_catalogos();
         $cliente   = null;
         require 'views/clientes/crear.php';
     }
 
     // POST /guardar
-    public function guardar() {
+    public function guardar()
+    {
         $this->_csrf();
         $data = $this->_post();
 
@@ -30,7 +37,8 @@ class ClienteController {
     }
 
     // GET /editar/{id}
-    public function editar($id) {
+    public function editar($id)
+    {
         $cliente   = obtenerCliente($id);
         $catalogos = $this->_catalogos();
 
@@ -38,11 +46,12 @@ class ClienteController {
             header('Location: /?error=not_found');
             exit;
         }
-        require 'views/clientes/editar.php';
+        require 'views/clientes/index.php';
     }
 
     // POST /actualizar/{id}
-    public function actualizar($id) {
+    public function actualizar($id)
+    {
         $this->_csrf();
         $data = $this->_post();
 
@@ -55,7 +64,8 @@ class ClienteController {
     }
 
     // POST /eliminar/{id}
-    public function eliminar($id) {
+    public function eliminar($id)
+    {
         $this->_csrf();
         eliminarCliente($id);
         header('Location: /?msg=eliminado');
@@ -63,7 +73,8 @@ class ClienteController {
     }
 
     // GET /api/municipios/{id} — JSON para AJAX
-    public function municipios($idDep) {
+    public function municipios($idDep)
+    {
         header('Content-Type: application/json');
         echo json_encode(getMunicipiosPorDepartamento($idDep));
         exit;
@@ -71,7 +82,8 @@ class ClienteController {
 
     // ── Privados ──────────────────────────────────────────────────
 
-    private function _catalogos() {
+    private function _catalogos()
+    {
         return [
             'tipos_documento'     => getTiposDocumento(),
             'departamentos'       => getDepartamentos(),
@@ -81,7 +93,8 @@ class ClienteController {
         ];
     }
 
-    private function _post() {
+    private function _post()
+    {
         return [
             'tipo_cliente'              => $_POST['tipo_cliente']              ?? 1,
             'cod_tipo_documento'        => $_POST['cod_tipo_documento']        ?? '',
@@ -103,7 +116,8 @@ class ClienteController {
         ];
     }
 
-    private function _csrf() {
+    private function _csrf()
+    {
         if (empty($_POST['_token']) || $_POST['_token'] !== ($_SESSION['token'] ?? '')) {
             http_response_code(403);
             die('Token inválido.');

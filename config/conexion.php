@@ -1,18 +1,12 @@
 <?php
-class Conexion
-{
-    public static function conectar()
-    {
-        $link = new PDO("mysql:host=localhost;dbname=facturasmart", "root", "mario");
-        $link->exec("set names utf8mb4");
-        return $link;
-    }
-}
+$servidor   = 'localhost';
+$usuario    = 'root';
+$contrasena = 'mario';
+$bd         = 'facturasmart';
 
-$conexion = Conexion::conectar();
+$conexion = new mysqli($servidor, $usuario, $contrasena, $bd);
+$conexion->set_charset('utf8mb4');
 
-if ($conexion !== null) {
-    echo "Conexión exitosa "  . "<br>";
-} else {
-    echo "Error de conexión";
+if ($conexion->connect_error) {
+    die('Fallo en la conexión: ' . $conexion->connect_error);
 }

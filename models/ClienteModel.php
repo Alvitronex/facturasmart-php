@@ -12,7 +12,7 @@ function listarClientes()
                 mun.municipio,
                 tc.tipo_contribuyente,
                 ae.actividad_economica,
-                p.pais
+                p.nombre_pais AS pais
             FROM venta_catalogo_cliente c
             LEFT JOIN venta_mh_tipo_documento td
                 ON td.id_tipo_documento = c.cod_tipo_documento
@@ -196,6 +196,6 @@ function getActividadesEconomicas()
 function getPaises()
 {
     global $conexion;
-    $res = $conexion->query("SELECT * FROM venta_mh_pais ORDER BY pais");
+    $res = $conexion->query("SELECT * FROM venta_mh_pais WHERE estado = 1 ORDER BY nombre_pais");
     return $res->fetch_all(MYSQLI_ASSOC);
 }
