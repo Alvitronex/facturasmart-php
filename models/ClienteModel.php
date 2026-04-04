@@ -1,7 +1,6 @@
 <?php
 require_once 'config/conexion.php';
 
-// ── LISTAR todos los clientes con JOINs ────────────────────────────
 function listarClientes()
 {
     global $conexion;
@@ -32,7 +31,6 @@ function listarClientes()
     return $resultado->fetch_all(MYSQLI_ASSOC);
 }
 
-// ── OBTENER uno por ID ─────────────────────────────────────────────
 function obtenerCliente($id)
 {
     global $conexion;
@@ -43,75 +41,69 @@ function obtenerCliente($id)
     return $res->fetch_assoc();
 }
 
-// ── INSERTAR ───────────────────────────────────────────────────────
-function insertarCliente($d)
+function insertarCliente($datos)
 {
     global $conexion;
 
-    $tipo_cliente             = (int)$d['tipo_cliente'];
-    $cod_tipo_documento       = $d['cod_tipo_documento']       ? (int)$d['cod_tipo_documento']       : 'NULL';
-    $dui_nit                  = $conexion->real_escape_string($d['dui_nit']);
-    $nrc                      = $conexion->real_escape_string($d['nrc']);
-    $nombre                   = $conexion->real_escape_string($d['nombre']);
-    $nombre_comercial         = $conexion->real_escape_string($d['nombre_comercial']);
-    $telefono                 = $conexion->real_escape_string($d['telefono']);
-    $correo                   = $conexion->real_escape_string($d['correo']);
-    $direccion                = $conexion->real_escape_string($d['direccion']);
-    $ciudad                   = $conexion->real_escape_string($d['ciudad']);
-    $cod_actividad_economica  = $d['cod_actividad_economica']  ? (int)$d['cod_actividad_economica']  : 'NULL';
-    $cod_departamento         = $d['cod_departamento']         ? (int)$d['cod_departamento']         : 'NULL';
-    $cod_municipio            = $d['cod_municipio']            ? (int)$d['cod_municipio']            : 'NULL';
-    $fk_id_tipo_contribuyente = $d['fk_id_tipo_contribuyente'] ? (int)$d['fk_id_tipo_contribuyente'] : 'NULL';
-    $tipo_persona             = $d['tipo_persona']             ? (int)$d['tipo_persona']             : 'NULL';
-    $fk_id_pais               = $d['fk_id_pais']              ? (int)$d['fk_id_pais']              : 'NULL';
-    $descripcion_adicional    = $conexion->real_escape_string($d['descripcion_adicional']);
+    $tipo_cliente          = (int)$datos['tipo_cliente'];
+    $dui_nit               = $conexion->real_escape_string($datos['dui_nit']);
+    $nrc                   = $conexion->real_escape_string($datos['nrc']);
+    $nombre                = $conexion->real_escape_string($datos['nombre']);
+    $nombre_comercial      = $conexion->real_escape_string($datos['nombre_comercial']);
+    $telefono              = $conexion->real_escape_string($datos['telefono']);
+    $correo                = $conexion->real_escape_string($datos['correo']);
+    $direccion             = $conexion->real_escape_string($datos['direccion']);
+    $ciudad                = $conexion->real_escape_string($datos['ciudad']);
+    $descripcion_adicional = $conexion->real_escape_string($datos['descripcion_adicional']);
+    $cod_tipo_documento       = $datos['cod_tipo_documento']       ? (int)$datos['cod_tipo_documento']       : 'NULL';
+    $cod_actividad_economica  = $datos['cod_actividad_economica']  ? (int)$datos['cod_actividad_economica']  : 'NULL';
+    $cod_departamento         = $datos['cod_departamento']         ? (int)$datos['cod_departamento']         : 'NULL';
+    $cod_municipio            = $datos['cod_municipio']            ? (int)$datos['cod_municipio']            : 'NULL';
+    $fk_id_tipo_contribuyente = $datos['fk_id_tipo_contribuyente'] ? (int)$datos['fk_id_tipo_contribuyente'] : 'NULL';
+    $tipo_persona             = $datos['tipo_persona']             ? (int)$datos['tipo_persona']             : 'NULL';
+    $fk_id_pais               = $datos['fk_id_pais']              ? (int)$datos['fk_id_pais']               : 'NULL';
 
     $sql = "INSERT INTO venta_catalogo_cliente
-                (cod_tipo_documento, dui_nit, nrc, nombre, nombre_comercial,
-                 telefono, correo, direccion, ciudad,
-                 cod_actividad_economica, cod_departamento, cod_municipio,
-                 fk_id_tipo_contribuyente, tipo_persona, fk_id_pais,
-                 descripcion_adicional, tipo_cliente, created_at, updated_at)
+                (tipo_cliente, cod_tipo_documento, dui_nit, nrc, nombre, nombre_comercial,
+                 telefono, correo, direccion, ciudad, cod_actividad_economica, cod_departamento,
+                 cod_municipio, fk_id_tipo_contribuyente, tipo_persona, fk_id_pais,
+                 descripcion_adicional, created_at, updated_at)
             VALUES
-                ($cod_tipo_documento, '$dui_nit', '$nrc', '$nombre', '$nombre_comercial',
-                 '$telefono', '$correo', '$direccion', '$ciudad',
-                 $cod_actividad_economica, $cod_departamento, $cod_municipio,
-                 $fk_id_tipo_contribuyente, $tipo_persona, $fk_id_pais,
-                 '$descripcion_adicional', $tipo_cliente, NOW(), NOW())";
+                ($tipo_cliente, $cod_tipo_documento, '$dui_nit', '$nrc', '$nombre', '$nombre_comercial',
+                 '$telefono', '$correo', '$direccion', '$ciudad', $cod_actividad_economica, $cod_departamento,
+                 $cod_municipio, $fk_id_tipo_contribuyente, $tipo_persona, $fk_id_pais,
+                 '$descripcion_adicional', NOW(), NOW())";
 
-    if ($conexion->query($sql) === TRUE) {
-        return true;
-    } else {
-        error_log($conexion->error);
-        return false;
-    }
+    $conexion->query($sql);
 }
 
-// ── ACTUALIZAR ─────────────────────────────────────────────────────
-function actualizarCliente($id, $d)
+function actualizarCliente($id, $datos)
 {
     global $conexion;
 
-    $id                       = (int)$id;
-    $tipo_cliente             = (int)$d['tipo_cliente'];
-    $cod_tipo_documento       = $d['cod_tipo_documento']       ? (int)$d['cod_tipo_documento']       : 'NULL';
-    $dui_nit                  = $conexion->real_escape_string($d['dui_nit']);
-    $nrc                      = $conexion->real_escape_string($d['nrc']);
-    $nombre                   = $conexion->real_escape_string($d['nombre']);
-    $nombre_comercial         = $conexion->real_escape_string($d['nombre_comercial']);
-    $telefono                 = $conexion->real_escape_string($d['telefono']);
-    $correo                   = $conexion->real_escape_string($d['correo']);
-    $direccion                = $conexion->real_escape_string($d['direccion']);
-    $ciudad                   = $conexion->real_escape_string($d['ciudad']);
-    $cod_actividad_economica  = $d['cod_actividad_economica']  ? (int)$d['cod_actividad_economica']  : 'NULL';
-    $cod_departamento         = $d['cod_departamento']         ? (int)$d['cod_departamento']         : 'NULL';
-    $cod_municipio            = $d['cod_municipio']            ? (int)$d['cod_municipio']            : 'NULL';
-    $fk_id_tipo_contribuyente = $d['fk_id_tipo_contribuyente'] ? (int)$d['fk_id_tipo_contribuyente'] : 'NULL';
-    $tipo_persona             = $d['tipo_persona']             ? (int)$d['tipo_persona']             : 'NULL';
-    $fk_id_pais               = $d['fk_id_pais']              ? (int)$d['fk_id_pais']              : 'NULL';
-    $descripcion_adicional    = $conexion->real_escape_string($d['descripcion_adicional']);
+    $id                    = (int)$id;
+    $tipo_cliente          = (int)$datos['tipo_cliente'];
+    $dui_nit               = $conexion->real_escape_string($datos['dui_nit']);
+    $nrc                   = $conexion->real_escape_string($datos['nrc']);
+    $nombre                = $conexion->real_escape_string($datos['nombre']);
+    $nombre_comercial      = $conexion->real_escape_string($datos['nombre_comercial']);
+    $telefono              = $conexion->real_escape_string($datos['telefono']);
+    $correo                = $conexion->real_escape_string($datos['correo']);
+    $direccion             = $conexion->real_escape_string($datos['direccion']);
+    $ciudad                = $conexion->real_escape_string($datos['ciudad']);
+    $descripcion_adicional = $conexion->real_escape_string($datos['descripcion_adicional']);
+
+    // Campos numéricos opcionales: si vienen vacíos se guardan como NULL
+    $cod_tipo_documento       = $datos['cod_tipo_documento']       ? (int)$datos['cod_tipo_documento']       : 'NULL';
+    $cod_actividad_economica  = $datos['cod_actividad_economica']  ? (int)$datos['cod_actividad_economica']  : 'NULL';
+    $cod_departamento         = $datos['cod_departamento']         ? (int)$datos['cod_departamento']         : 'NULL';
+    $cod_municipio            = $datos['cod_municipio']            ? (int)$datos['cod_municipio']            : 'NULL';
+    $fk_id_tipo_contribuyente = $datos['fk_id_tipo_contribuyente'] ? (int)$datos['fk_id_tipo_contribuyente'] : 'NULL';
+    $tipo_persona             = $datos['tipo_persona']             ? (int)$datos['tipo_persona']             : 'NULL';
+    $fk_id_pais               = $datos['fk_id_pais']              ? (int)$datos['fk_id_pais']               : 'NULL';
 
     $sql = "UPDATE venta_catalogo_cliente SET
+                tipo_cliente             = $tipo_cliente,
                 cod_tipo_documento       = $cod_tipo_documento,
                 dui_nit                  = '$dui_nit',
                 nrc                      = '$nrc',
@@ -128,24 +120,17 @@ function actualizarCliente($id, $d)
                 tipo_persona             = $tipo_persona,
                 fk_id_pais               = $fk_id_pais,
                 descripcion_adicional    = '$descripcion_adicional',
-                tipo_cliente             = $tipo_cliente,
                 updated_at               = NOW()
-            WHERE id_catalogo_cliente = $id";
+            WHERE id_catalogo_cliente    = $id";
 
-    if ($conexion->query($sql) === TRUE) {
-        return true;
-    } else {
-        error_log($conexion->error);
-        return false;
-    }
+    $conexion->query($sql);
 }
 
-// ── ELIMINAR ───────────────────────────────────────────────────────
-function eliminarCliente($id)
+function eliminarCliente($datos)
 {
     global $conexion;
 
-    $id  = (int)$id;
+    $id  = (int)$datos;
     $sql = "DELETE FROM venta_catalogo_cliente WHERE id_catalogo_cliente = $id";
 
     if ($conexion->query($sql) === TRUE) {
@@ -156,7 +141,6 @@ function eliminarCliente($id)
     }
 }
 
-// ── CATÁLOGOS ──────────────────────────────────────────────────────
 function getTiposDocumento()
 {
     global $conexion;

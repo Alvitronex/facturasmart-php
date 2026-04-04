@@ -30,19 +30,19 @@ This is a plain PHP MVC app with no framework and no autoloader.
 
 ## Routes
 
-| Method | URI | Action |
-|--------|-----|--------|
-| GET | `/` | List clients + inline edit form |
-| GET | `/crear` | New client form |
-| POST | `/guardar` | Insert client |
-| GET | `/editar/{id}` | Edit form (renders `views/clientes/index.php` with `$cliente` set) |
-| POST | `/actualizar/{id}` | Update client |
-| POST | `/eliminar/{id}` | Delete client |
-| GET | `/api/municipios/{id}` | JSON — municipalities filtered by department (AJAX) |
+| Method | URI                | Action                                                             |
+| ------ | ------------------ | ------------------------------------------------------------------ |
+| GET    | `/`                | List clients + inline edit form                                    |
+| GET    | `/crear`           | New client form                                                    |
+| POST   | `/guardar`         | Insert client                                                      |
+| GET    | `/editar/{id}`     | Edit form (renders `views/clientes/index.php` with `$cliente` set) |
+| POST   | `/actualizar/{id}` | Update client                                                      |
+| POST   | `/eliminar/{id}`   | Delete client                                                      |
 
 ## Database schema
 
 Main table: `venta_catalogo_cliente`. All catalog/lookup tables are prefixed `venta_mh_*`:
+
 - `venta_mh_tipo_documento`, `venta_mh_departamento`, `venta_mh_municipio` (linked to departamento via `fk_id_departamento`)
 - `venta_mh_tipo_contribuyente`, `venta_mh_actividad_economica`, `venta_mh_pais`
 
