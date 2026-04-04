@@ -255,6 +255,12 @@
 
     <div id="panel-form">
         <form method="POST" id="form-cliente" action="/guardar">
+
+            <div id="error-msg" class="alert alert-danger d-none py-2 mb-3" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span id="error-texto"></span>
+            </div>
+
             <div class="mb-3">
                 <label class="f-label">Tipo de cliente</label>
                 <select name="tipo_cliente" id="tipo_cliente" class="f-ctrl">
@@ -422,7 +428,7 @@
                             <i class="bi bi-pencil-fill"></i>
                         </button>
                         <form method="POST" action="/eliminar/<?= $cliente['id_catalogo_cliente'] ?>" class="d-inline">
-                            <button type="submit" class="btn-del btn-eliminar" title="Eliminar">
+                            <button type="submit" class="btn-del btn-eliminar" data-nombre="<?= htmlspecialchars($cliente['nombre'] ?? 'este cliente') ?>" title="Eliminar">
                                 <i class="bi bi-trash-fill"></i>
                             </button>
                         </form>
@@ -577,9 +583,32 @@
                 cargarMunicipios(this.value) :
                 (document.getElementById('cod_municipio').innerHTML = '<option value="">--</option>');
         });
+        document.getElementById('form-cliente').addEventListener('submit', function (e) {
+            const tipo   = document.getElementById('tipo_cliente').value;
+            const nombre = document.getElementById('nombre').value.trim();
+            const errDiv = document.getElementById('error-msg');
+            const errTxt = document.getElementById('error-texto');
+
+            if (!tipo) {
+                e.preventDefault();
+                errTxt.textContent = 'Debe seleccionar el tipo de cliente.';
+                errDiv.classList.remove('d-none');
+                return;
+            }
+            if (!nombre) {
+                e.preventDefault();
+                errTxt.textContent = 'El nombre / razón social es obligatorio.';
+                errDiv.classList.remove('d-none');
+                return;
+            }
+
+            errDiv.classList.add('d-none');
+        });
+
         document.querySelectorAll('.btn-eliminar').forEach(b => {
             b.addEventListener('click', e => {
-                if (!confirm('¿Eliminar este cliente?')) e.preventDefault();
+                const nombre = b.dataset.nombre;
+                if (!confirm(`¿Eliminar a "${nombre}"? Esta acción no se puede deshacer.`)) e.preventDefault();
             });
         });
 
