@@ -199,3 +199,27 @@ function getPaises()
     $res = $conexion->query("SELECT * FROM venta_mh_pais WHERE estado = 1 ORDER BY nombre_pais");
     return $res->fetch_all(MYSQLI_ASSOC);
 }
+
+function getMunicipios()
+{
+    global $conexion;
+    $sql = "SELECT m.*, d.id_departamento
+            FROM venta_mh_municipio m
+            JOIN venta_mh_departamento d ON d.cod_mh_departamento = m.cod_mh_departamento
+            ORDER BY m.municipio";
+    $res = $conexion->query($sql);
+    return $res->fetch_all(MYSQLI_ASSOC);
+}
+
+// Devuelve todos los catálogos de una sola vez
+function cargarCatalogos()
+{
+    return [
+        'tipos_documento'     => getTiposDocumento(),
+        'departamentos'       => getDepartamentos(),
+        'municipios'          => getMunicipios(),
+        'tipos_contribuyente' => getTiposContribuyente(),
+        'actividades'         => getActividadesEconomicas(),
+        'paises'              => getPaises(),
+    ];
+}

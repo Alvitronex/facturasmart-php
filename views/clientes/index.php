@@ -314,9 +314,8 @@
     <!-- ══ FORMULARIO ══════════════════════════════════════════════════ -->
     <div id="panel-form">
         <form method="POST" id="form-cliente" action="/guardar">
-            <input type="hidden" name="_token" value="<?= $_SESSION['token'] ?>">
 
-            <!-- Tipo de cliente — siempre visible -->
+            <!-- Tipo de cliente -->
             <div class="mb-3">
                 <label class="f-label">Tipo de cliente</label>
                 <select name="tipo_cliente" id="tipo_cliente" class="f-ctrl">
@@ -328,7 +327,7 @@
                 </select>
             </div>
 
-            <!-- FILA A: Documento / N°Documento / [NRC(2) | Razón social(1,3,4)] -->
+            <!-- FILA A: Documento / N°Documento / NRC o Razón Social -->
             <div class="row g-3 mb-3 d-none" id="fila-a">
                 <div class="col-md-4">
                     <label class="f-label">Documento</label>
@@ -343,35 +342,35 @@
                     <label class="f-label">N° Documento</label>
                     <input type="text" name="dui_nit" id="dui_nit" class="f-ctrl f-ctrl-gray">
                 </div>
-                <!-- NRC solo empresa (tipo 2) -->
+                <!-- NRC: solo empresa -->
                 <div class="col-md-4 d-none" id="col-nrc">
                     <label class="f-label">NRC / IVA</label>
                     <input type="text" name="nrc" id="nrc" class="f-ctrl">
                 </div>
-                <!-- Razón social tipos 1,3,4 -->
+                <!-- Razón social: consumidor, extranjero, proveedor -->
                 <div class="col-md-4 d-none" id="col-razon-a">
                     <label class="f-label">Razón social / Nombre del cliente</label>
-                    <input type="text" name="nombre" id="nombre" class="f-ctrl" required>
+                    <input type="text" name="nombre" id="nombre" class="f-ctrl">
                 </div>
             </div>
 
-            <!-- FILA B: Razón social / Nombre comercial / Teléfono (empresa tipo 2) -->
+            <!-- FILA B: Razón social / Nombre comercial / Teléfono — solo empresa -->
             <div class="row g-3 mb-3 d-none" id="fila-b">
-                <div class="col-md-4" id="col-razon-b">
+                <div class="col-md-4">
                     <label class="f-label">Razón social / Nombre del cliente</label>
-                    <input type="text" id="nombre_empresa" name="nombre" class="f-ctrl">
+                    <input type="text" name="nombre" id="nombre_b" class="f-ctrl">
                 </div>
                 <div class="col-md-4">
                     <label class="f-label">Nombre comercial</label>
-                    <input type="text" name="nombre_comercial" id="nombre_comercial_b" class="f-ctrl">
+                    <input type="text" name="nombre_comercial" id="nombre_comercial" class="f-ctrl">
                 </div>
                 <div class="col-md-4">
                     <label class="f-label">Teléfono</label>
-                    <input type="text" name="telefono" id="telefono_b" class="f-ctrl" placeholder="0000-0000">
+                    <input type="text" name="telefono" id="telefono" class="f-ctrl" placeholder="0000-0000">
                 </div>
             </div>
 
-            <!-- FILA C: Nombre comercial / Correo (tipos 1,3) | Nombre comercial / Teléfono / Correo (tipo 4) -->
+            <!-- FILA C: Nombre comercial / [Teléfono] / Correo — consumidor(sin tel), extranjero(con tel) -->
             <div class="row g-3 mb-3 d-none" id="fila-c">
                 <div class="col-md-4">
                     <label class="f-label">Nombre comercial</label>
@@ -383,11 +382,11 @@
                 </div>
                 <div class="col-md-4">
                     <label class="f-label">Correo</label>
-                    <input type="email" name="correo" id="correo_c" class="f-ctrl">
+                    <input type="email" name="correo" id="correo" class="f-ctrl">
                 </div>
             </div>
 
-            <!-- FILA D: Correo / Giro / Tipo contribuyente (empresa tipo 2) -->
+            <!-- FILA D: Correo / Giro / Tipo contribuyente — solo empresa -->
             <div class="row g-3 mb-3 d-none" id="fila-d">
                 <div class="col-md-4">
                     <label class="f-label">Correo</label>
@@ -413,7 +412,7 @@
                 </div>
             </div>
 
-            <!-- FILA E: Tipo persona / Departamento / Municipio (empresa tipo 2) -->
+            <!-- FILA E: Tipo persona / Departamento / Municipio — solo empresa -->
             <div class="row g-3 mb-3 d-none" id="fila-e">
                 <div class="col-md-4">
                     <label class="f-label">Tipo de persona</label>
@@ -434,13 +433,13 @@
                 </div>
                 <div class="col-md-4">
                     <label class="f-label">Municipio</label>
-                    <select name="cod_municipio" id="cod_municipio_e" class="f-ctrl">
+                    <select name="cod_municipio" id="cod_municipio" class="f-ctrl">
                         <option value="">--</option>
                     </select>
                 </div>
             </div>
 
-            <!-- FILA F: Teléfono / Correo / Departamento (proveedor tipo 4) -->
+            <!-- FILA F: Teléfono / Correo / Departamento — solo proveedor -->
             <div class="row g-3 mb-3 d-none" id="fila-f">
                 <div class="col-md-4">
                     <label class="f-label">Teléfono</label>
@@ -461,7 +460,7 @@
                 </div>
             </div>
 
-            <!-- FILA G: Municipio (proveedor tipo 4) -->
+            <!-- FILA G: Municipio — solo proveedor -->
             <div class="row g-3 mb-3 d-none" id="fila-g">
                 <div class="col-md-4">
                     <label class="f-label">Municipio</label>
@@ -471,7 +470,7 @@
                 </div>
             </div>
 
-            <!-- FILA H: País (extranjero tipo 3) -->
+            <!-- FILA H: País — solo extranjero -->
             <div class="row g-3 mb-3 d-none" id="fila-h">
                 <div class="col-md-4">
                     <label class="f-label">Pais</label>
@@ -506,7 +505,7 @@
             <div class="d-flex justify-content-end mb-3 d-none" id="fila-submit">
                 <button type="submit" id="btn-submit" class="btn-agregar">
                     <i class="bi bi-plus-lg me-1" id="submit-icon"></i>
-                    <span id="submit-label"> Agregar</span>
+                    <span id="submit-label">+ Agregar</span>
                 </button>
             </div>
 
@@ -541,7 +540,6 @@
                             title="Editar"><i class="bi bi-pencil-fill"></i>
                         </button>
                         <form method="POST" action="/eliminar/<?= $c['id_catalogo_cliente'] ?>" class="d-inline">
-                            <input type="hidden" name="_token" value="<?= $_SESSION['token'] ?>">
                             <button type="submit" class="btn-del btn-eliminar" title="Eliminar">
                                 <i class="bi bi-trash-fill"></i>
                             </button>
@@ -559,29 +557,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         // DataTables
-        $(() => {
-            $('#tabla-clientes').DataTable({
-                language: {
-                    lengthMenu: 'Mostrar _MENU_ registros',
-                    search: 'Buscar:',
-                    info: 'Mostrando _START_ a _END_ de _TOTAL_ registros',
-                    infoEmpty: 'Sin registros',
-                    zeroRecords: 'Sin resultados',
-                    paginate: {
-                        first: '«',
-                        last: '»',
-                        next: '›',
-                        previous: '‹'
-                    }
-                },
-                pageLength: 10,
-                lengthMenu: [5, 10, 25, 50],
-                columnDefs: [{
-                    orderable: false,
-                    targets: 6
-                }]
-            });
-        });
 
         // ── Toggle formulario ─────────────────────────────────────────────
         function toggleForm(abrir = null) {
@@ -611,7 +586,7 @@
             document.getElementById('btn-submit').className = 'btn-agregar';
             document.getElementById('submit-icon').className = 'bi bi-plus-lg me-1';
             // limpiar municipios
-            ['cod_municipio_e', 'cod_municipio_g'].forEach(id => {
+            ['cod_municipio', 'cod_municipio_g'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.innerHTML = '<option value="">--</option>';
             });
@@ -699,23 +674,21 @@
             tipoDoc ? numDoc.classList.remove('f-ctrl-gray') : numDoc.classList.add('f-ctrl-gray');
         }
 
-        // ── Municipios AJAX ───────────────────────────────────────────────
+        // ── Municipios (cargados desde PHP, sin llamada al servidor) ─────
+        const municipiosPorDep = <?= json_encode($municipiosPorDep) ?>;
+
         function cargarMunicipios(idDep, selectId, seleccionar = null) {
             const mun = document.getElementById(selectId);
             if (!mun) return;
-            mun.innerHTML = '<option>Cargando...</option>';
-            fetch('/api/municipios/' + idDep)
-                .then(r => r.json())
-                .then(data => {
-                    mun.innerHTML = '<option value="">--</option>';
-                    data.forEach(m => {
-                        const o = document.createElement('option');
-                        o.value = m.id_municipio;
-                        o.textContent = m.municipio;
-                        if (seleccionar && String(m.id_municipio) === String(seleccionar)) o.selected = true;
-                        mun.appendChild(o);
-                    });
-                });
+            const data = municipiosPorDep[idDep] || [];
+            mun.innerHTML = '<option value="">--</option>';
+            data.forEach(m => {
+                const o = document.createElement('option');
+                o.value = m.id_municipio;
+                o.textContent = m.municipio;
+                if (seleccionar && String(m.id_municipio) === String(seleccionar)) o.selected = true;
+                mun.appendChild(o);
+            });
         }
 
         // ── Cargar edición ────────────────────────────────────────────────
@@ -732,11 +705,9 @@
             document.getElementById('btn-submit').className = 'btn-modificar';
             document.getElementById('submit-icon').className = 'bi bi-arrow-clockwise me-1';
 
-            // Poner tipo primero para que ajustarCampos muestre las filas correctas
             sv('tipo_cliente', c.tipo_cliente);
             ajustarCampos();
 
-            // Datos comunes
             sv('cod_tipo_documento', c.cod_tipo_documento);
             sv('dui_nit', c.dui_nit);
             sv('descripcion_adicional', c.descripcion_adicional);
@@ -749,27 +720,27 @@
             if (tipo === 1) {
                 sv('nombre', c.nombre);
                 sv('nombre_comercial_c', c.nombre_comercial);
-                sv('correo_c', c.correo);
+                sv('correo', c.correo);
             }
             if (tipo === 2) {
                 sv('nrc', c.nrc);
-                sv('nombre_empresa', c.nombre);
-                sv('nombre_comercial_b', c.nombre_comercial);
-                sv('telefono_b', c.telefono);
+                sv('nombre_b', c.nombre);
+                sv('nombre_comercial', c.nombre_comercial);
+                sv('telefono', c.telefono);
                 sv('correo_d', c.correo);
                 sv('cod_actividad_economica', c.cod_actividad_economica);
                 sv('fk_id_tipo_contribuyente', c.fk_id_tipo_contribuyente);
                 sv('tipo_persona', c.tipo_persona);
                 if (c.cod_departamento) {
                     sv('cod_departamento', c.cod_departamento);
-                    cargarMunicipios(c.cod_departamento, 'cod_municipio_e', c.cod_municipio);
+                    cargarMunicipios(c.cod_departamento, 'cod_municipio', c.cod_municipio);
                 }
             }
             if (tipo === 3) {
                 sv('nombre', c.nombre);
                 sv('nombre_comercial_c', c.nombre_comercial);
                 sv('telefono_c', c.telefono);
-                sv('correo_c', c.correo);
+                sv('correo', c.correo);
                 sv('fk_id_pais', c.fk_id_pais);
             }
             if (tipo === 4) {
@@ -793,9 +764,11 @@
         document.getElementById('cod_tipo_documento').addEventListener('change', actualizarNumDoc);
 
         document.getElementById('cod_departamento').addEventListener('change', function() {
-            this.value ? cargarMunicipios(this.value, 'cod_municipio_e') :
-                (document.getElementById('cod_municipio_e').innerHTML = '<option value="">--</option>');
+            this.value ? cargarMunicipios(this.value, 'cod_municipio') :
+                (document.getElementById('cod_municipio').innerHTML = '<option value="">--</option>');
         });
+        // ... todo tu JS existente ...
+
         document.getElementById('cod_departamento_f').addEventListener('change', function() {
             this.value ? cargarMunicipios(this.value, 'cod_municipio_g') :
                 (document.getElementById('cod_municipio_g').innerHTML = '<option value="">--</option>');
@@ -808,6 +781,42 @@
         });
 
         ajustarCampos();
+
+        // ── AQUÍ AGREGAS EL NUEVO BLOQUE ──────────────────────────────────
+        document.getElementById('form-cliente').addEventListener('submit', function(e) {
+            const tipo = parseInt(document.getElementById('tipo_cliente').value) || 0;
+
+            // PHP recibe el ÚLTIMO campo con el mismo name en el DOM.
+            // Últimos campos: nombre_b, nombre_comercial_c, telefono_f, correo_f, cod_departamento_f, cod_municipio_g
+            // Antes de enviar copiamos el valor visible al último campo correspondiente.
+
+            if (tipo === 1) {
+                document.getElementById('nombre_b').value = document.getElementById('nombre').value;
+                document.getElementById('correo_f').value = document.getElementById('correo').value;
+            }
+
+            if (tipo === 2) {
+                // nombre_b ya es el campo visible y el último, no necesita copia
+                document.getElementById('nombre_comercial_c').value = document.getElementById('nombre_comercial').value;
+                document.getElementById('telefono_f').value = document.getElementById('telefono').value;
+                document.getElementById('correo_f').value = document.getElementById('correo_d').value;
+                document.getElementById('cod_departamento_f').value = document.getElementById('cod_departamento').value;
+                document.getElementById('cod_municipio_g').value = document.getElementById('cod_municipio').value;
+            }
+
+            if (tipo === 3) {
+                document.getElementById('nombre_b').value = document.getElementById('nombre').value;
+                document.getElementById('telefono_f').value = document.getElementById('telefono_c').value;
+                document.getElementById('correo_f').value = document.getElementById('correo').value;
+            }
+
+            if (tipo === 4) {
+                document.getElementById('nombre_b').value = document.getElementById('nombre').value;
+                // telefono_f, correo_f, cod_departamento_f, cod_municipio_g ya son los últimos ✓
+            }
+        });
+        // ─────────────────────────────────────────────────────────────────
+    </script>
     </script>
 </body>
 
