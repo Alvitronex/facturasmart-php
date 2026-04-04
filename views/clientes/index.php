@@ -205,21 +205,16 @@
             outline: none;
         }
 
-        #toast {
+        .notificacion {
             position: fixed;
             top: 20px;
             right: 20px;
             z-index: 9999;
-            background: #fff;
-            border-left: 5px solid #17a589;
+            min-width: 260px;
+            max-width: 320px;
+            font-size: .85rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
             border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, .13);
-            padding: 14px 18px 14px 16px;
-            min-width: 270px;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            animation: toastIn .3s ease;
         }
     </style>
 </head>
@@ -228,15 +223,27 @@
     <?php $msg = $_GET['msg'] ?? null; ?>
 
     <?php if ($msg): ?>
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            <?= match ($msg) {
-                'creado exitoso'      => 'Cliente registrado correctamente.',
-                'actualizado exitoso' => 'Cliente actualizado correctamente.',
-                'eliminado exitoso'   => 'Cliente eliminado correctamente.',
-                default               => 'Operación exitosa.'
-            } ?>
+        <?php
+        $alerta = match ($msg) {
+            'creado exitoso'      => ['success', 'bi-check-circle-fill', 'Cliente registrado correctamente.'],
+            'actualizado exitoso' => ['warning', 'bi-pencil-fill',       'Cliente actualizado correctamente.'],
+            'eliminado exitoso'   => ['danger',  'bi-trash-fill',        'Cliente eliminado correctamente.'],
+            default               => ['secondary', 'bi-info-circle-fill', 'Operación realizada.'],
+        };
+        ?>
+        <div class="alert alert-<?= $alerta[0] ?> alert-dismissible fade show notificacion" role="alert">
+            <i class="bi <?= $alerta[1] ?> me-2"></i><?= $alerta[2] ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
+        <script>
+            setTimeout(() => {
+                const a = document.querySelector('.notificacion');
+                if (a) {
+                    a.classList.remove('show');
+                    setTimeout(() => a.remove(), 300);
+                }
+            }, 3500);
+        </script>
     <?php endif; ?>
 
     <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
@@ -522,7 +529,10 @@
 
         function cargarEdicion(c) {
             toggleForm(true);
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
 
             const f = document.getElementById('form-cliente');
             f.action = '/actualizar/' + c.id_catalogo_cliente;
@@ -533,20 +543,20 @@
             sv('tipo_cliente', c.tipo_cliente);
             ajustarCampos();
 
-            sv('cod_tipo_documento',       c.cod_tipo_documento);
-            sv('dui_nit',                  c.dui_nit);
-            sv('nrc',                      c.nrc);
-            sv('nombre',                   c.nombre);
-            sv('nombre_comercial',         c.nombre_comercial);
-            sv('telefono',                 c.telefono);
-            sv('correo',                   c.correo);
-            sv('cod_actividad_economica',  c.cod_actividad_economica);
+            sv('cod_tipo_documento', c.cod_tipo_documento);
+            sv('dui_nit', c.dui_nit);
+            sv('nrc', c.nrc);
+            sv('nombre', c.nombre);
+            sv('nombre_comercial', c.nombre_comercial);
+            sv('telefono', c.telefono);
+            sv('correo', c.correo);
+            sv('cod_actividad_economica', c.cod_actividad_economica);
             sv('fk_id_tipo_contribuyente', c.fk_id_tipo_contribuyente);
-            sv('tipo_persona',             c.tipo_persona);
-            sv('fk_id_pais',               c.fk_id_pais);
-            sv('direccion',                c.direccion);
-            sv('ciudad',                   c.ciudad);
-            sv('descripcion_adicional',    c.descripcion_adicional);
+            sv('tipo_persona', c.tipo_persona);
+            sv('fk_id_pais', c.fk_id_pais);
+            sv('direccion', c.direccion);
+            sv('ciudad', c.ciudad);
+            sv('descripcion_adicional', c.descripcion_adicional);
             actualizarNumDoc();
 
             if (c.cod_departamento) {
