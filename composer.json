@@ -2,6 +2,6 @@
     "name": "alvitronex/facturasmart",
     "description": "prueba tecnica",
     "require": {
-        "php": ">=8.0"
+        "php": "8.0.*"
     }
 }
